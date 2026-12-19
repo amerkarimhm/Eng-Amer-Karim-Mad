@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَد — البحر والقمر على مدار اليوم | Eng Amer Karim · AK125</title>
+<meta name="description" content="مَد: مشهد بحر ليلي بيتحرك مع القمر — حرّك الساعة تشوف منسوب المية وسرعة التيار ومواعيد المد والجزر. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="مَد — البحر والقمر | Eng Amer Karim · AK125">
+<meta property="og:description" content="مشهد بحر ليلي، منسوب مية، سرعة تيار، ومواعيد المد والجزر.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --night:#071624; --night2:#123049; --deep:#0b2334; --sea:#123a4f;
+    --moon:#f4ecd2; --sand:#c9b189; --ink:#e8eef4; --muted:#9db0c1;
+    --accent:#5fc2c7; --accent2:#e0b070; --line:#1d3a52;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#061320; color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.7;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+  header.top{
+    background:linear-gradient(180deg,rgba(7,22,36,.96),rgba(7,22,36,.86));
+    border-bottom:1px solid #17324a; position:sticky; top:0; z-index:20; backdrop-filter:blur(6px);
+  }
+  .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{
+    width:38px;height:38px;border-radius:12px;background:#0e3348;color:#8fe3e6;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;
+    border:1px solid #1c4c62;
+  }
+  .brand h1{font-size:20px;margin:0}
+  .brand .sub{font-size:12px;color:var(--muted);margin:0}
+  nav.menu{display:flex;flex-wrap:wrap;gap:6px}
+  nav.menu a{font-size:13px;padding:6px 11px;border-radius:999px;background:#0d2434;border:1px solid #1c3d54;color:var(--ink)}
+  nav.menu a:hover{background:#16405a;text-decoration:none}
+  .snd{border:1px solid #1c3d54;background:#0d2434;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  section{padding:26px 0 8px}
+  h2{font-size:19px;margin:0 0 4px}
+  .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .card{background:#0b1f2e;border:1px solid #17384d;border-radius:16px;padding:14px}
+  canvas#mdScene{width:100%;display:block;border-radius:12px;background:#061320}
+  .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+  .clockRow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  @media(max-width:700px){.clockRow{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#0d2739;border:1px solid #1b4257;border-radius:14px;padding:12px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .u{font-size:12px;color:var(--muted)}
+  .sliderRow{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;
+    background:linear-gradient(90deg,#0e3a4f,#1b6b7a);outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#f4ecd2;border:3px solid #5fc2c7;cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:24px;height:24px;border-radius:50%;background:#f4ecd2;border:3px solid #5fc2c7;cursor:pointer;
+  }
+  .ticks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .state{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .state.high{background:#123f52;color:#8fe3e6;border:1px solid #1d6b7a}
+  .state.low{background:#2b2418;color:#e0b070;border:1px solid #5c4a26}
+  .state.mid{background:#182c3a;color:#c6d6e2;border:1px solid #2a4a5e}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #16344a}
+  th{background:#0e2738;font-size:12.5px}
+  td.num{font-variant-numeric:tabular-nums}
+  tr.now{background:#12384a}
+  .empty{font-size:13.5px;color:var(--muted);padding:10px 4px}
+  #mdLog{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+  #mdLog li{font-size:13.5px;padding:7px 4px;border-bottom:1px dashed #17384d;display:flex;gap:10px}
+  #mdLog li span.t{color:#7d94a8;min-width:58px;font-variant-numeric:tabular-nums}
+  .btn{font:inherit;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;background:#1d6b7a;color:#eafcfd}
+  .btn.ghost{background:#0d2739;color:var(--ink);border:1px solid #1b4257}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  footer.bot{border-top:1px solid #16344a;margin-top:26px;padding:18px 0 26px;background:#081826}
+  footer.bot .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .ak{font-weight:700;color:var(--ink)}
+  .links{display:flex;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">م</div>
+      <div>
+        <h1>مَد</h1>
+        <p class="sub">Eng Amer Karim · AK125</p>
+      </div>
+    </div>
+    <nav class="menu" aria-label="أقسام الموقع">
+      <a href="#mdView">المشهد</a>
+      <a href="#mdClock">الساعة</a>
+      <a href="#mdTable">الجدول</a>
+      <a href="#mdLogWrap">السجل</a>
+    </nav>
+    <button class="snd" id="mdSnd" aria-pressed="true">الصوت: شغّال</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="mdView">
+    <h2>البحر والقمر</h2>
+    <p class="lead">خليج صغير بالليل. القمر بيلف في السما، والمية بتطلع وتنزل معاه. حرّك الساعة تحت وشوف البحر بيتغيّر.</p>
+    <div class="card">
+      <canvas id="mdScene" width="900" height="430" aria-label="مشهد بحر ليلي"></canvas>
+      <p class="hint">الشاطئ والجزيرة بيبانوا في الجزر، وبيغرقوا في المد. انعكاس القمر بيتحرك مع المية.</p>
+    </div>
+  </section>
+
+  <section id="mdClock">
+    <h2>الساعة</h2>
+    <p class="lead">اختار أي وقت في اليوم — المنسوب والتيار والمواعيد كلها بتتحسب من نفس المعادلة.</p>
+    <div class="card">
+      <div class="clockRow">
+        <div class="stat"><div class="k">الساعة</div><div class="v" id="mdTime">03:00</div><div class="u">توقيت محلي</div></div>
+        <div class="stat"><div class="k">منسوب المية</div><div class="v" id="mdLevel">210</div><div class="u">سم فوق الصفر</div></div>
+        <div class="stat"><div class="k">سرعة التيار</div><div class="v" id="mdSpeed">0</div><div class="u">سم/ثانية</div></div>
+        <div class="stat"><div class="k">الحالة</div><div class="v"><span class="state high" id="mdState">مد</span></div><div class="u" id="mdNext">المد الجاي 15:25</div></div>
+      </div>
+      <div class="sliderRow">
+        <input type="range" id="mdSlider" min="0" max="1439" step="1" value="180" aria-label="ساعة اليوم">
+        <div class="ticks"><span>12 ص</span><span>6 ص</span><span>12 م</span><span>6 م</span><span>12 ص</span></div>
+      </div>
+      <div class="rowbtns">
+        <button class="btn" id="mdPlay">شغّل اليوم</button>
+        <button class="btn ghost" id="mdHighBtn">روح لأقرب مد</button>
+        <button class="btn ghost" id="mdLowBtn">روح لأقرب جزر</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mdTable">
+    <h2>جدول اليوم</h2>
+    <p class="lead">مواعيد المد والجزر على مدار الـ24 ساعة، والصف الحالي متعلّم.</p>
+    <div class="card" style="overflow:auto">
+      <table>
+        <thead><tr><th>الوقت</th><th>النوع</th><th>المنسوب</th><th>الفرق عن اللي قبله</th></tr></thead>
+        <tbody id="mdTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mdLogWrap">
+    <h2>السجل</h2>
+    <p class="lead">كل حركة على الساعة بتتسجل بوقتها.</p>
+    <div class="card">
+      <ul id="mdLog"></ul>
+      <div class="empty" id="mdLogEmpty">لسه مفيش حركة. حرّك الساعة.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bot">
+  <div class="wrap">
+    <div><span class="ak">Eng Amer Karim · AK125</span></div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PERIOD = 745;      // دقائق بين مد ومد
+  var MEAN = 120;        // منسوب متوسط بالسنتيمتر
+  var AMP = 90;          // نصف المدى
+  var HIGH0 = 180;       // أول مد الساعة 3:00
+  var MAX_SPEED = 45;    // سم/ثانية عند أقصى تيار
+
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function hhmm(min){
+    var m = ((min % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m/60)) + ":" + pad2(Math.round(m%60));
+  }
+  function phase(m){ return (2*Math.PI*((m - HIGH0) % PERIOD)) / PERIOD; }
+
+  function compute(m){
+    var ph = phase(m);
+    var level = MEAN + AMP*Math.cos(ph);
+    var speed = MAX_SPEED*Math.abs(Math.sin(ph));
+    var d = Math.cos(ph);
+    var state = d > 0.35 ? "مد" : (d < -0.35 ? "جزر" : "بين المد والجزر");
+    var nextHigh = null, nextLow = null;
+    var k;
+    for(k=0;k<4;k++){
+      var h = HIGH0 + k*PERIOD;
+      if(h > m + 0.5 && nextHigh === null) nextHigh = h;
+      var l = HIGH0 + PERIOD/2 + k*PERIOD;
+      if(l > m + 0.5 && nextLow === null) nextLow = l;
+    }
+    if(nextHigh === null) nextHigh = HIGH0 + 4*PERIOD;
+    if(nextLow === null) nextLow = HIGH0 + PERIOD/2 + 4*PERIOD;
+    return {
+      level: Math.round(level),
+      speed: Math.round(speed*10)/10,
+      state: state,
+      nextHigh: nextHigh,
+      nextLow: nextLow,
+      norm: (level - (MEAN-AMP)) / (2*AMP)
+    };
+  }
+
+  function tableRows(){
+    var rows = [];
+    var k;
+    for(k=0;k<3;k++){
+      rows.push({m: HIGH0 + k*PERIOD, type:"مد", level: MEAN+AMP});
+      rows.push({m: HIGH0 + PERIOD/2 + k*PERIOD, type:"جزر", level: MEAN-AMP});
+    }
+    rows = rows.filter(function(r){ return r.m >= 0 && r.m < 1440; });
+    rows.sort(function(a,b){ return a.m - b.m; });
+    return rows;
+  }
+
+  var state = { minutes: 180, sound: true, playing: false, log: [] };
+
+  function $(id){ return document.getElementById(id); }
+
+  function addLog(text){
+    var d = new Date();
+    state.log.unshift({ t: pad2(d.getHours())+":"+pad2(d.getMinutes())+":"+pad2(d.getSeconds()), text: text });
+    if(state.log.length > 60) state.log.length = 60;
+    renderLog();
+  }
+  function renderLog(){
+    var ul = $("mdLog");
+    ul.innerHTML = "";
+    for(var i=0;i<state.log.length;i++){
+      var li = document.createElement("li");
+      var s = document.createElement("span");
+      s.className = "t"; s.textContent = state.log[i].t;
+      var d = document.createElement("span");
+      d.textContent = state.log[i].text;
+      li.appendChild(s); li.appendChild(d);
+      ul.appendChild(li);
+    }
+    $("mdLogEmpty").style.display = state.log.length ? "none" : "block";
+  }
+
+  /* ---------- الصوت ---------- */
+  var actx = null, noise = null, noiseGain = null;
+  function audio(){
+    if(actx) return actx;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      actx = new AC();
+      var len = actx.sampleRate * 2;
+      var buf = actx.createBuffer(1, len, actx.sampleRate);
+      var data = buf.getChannelData(0);
+      var last = 0;
+      for(var i=0;i<len;i++){
+        var white = Math.random()*2-1;
+        last = (last + 0.02*white) / 1.02;
+        data[i] = last * 3.2;
+      }
+      noise = actx.createBufferSource();
+      noise.buffer = buf; noise.loop = true;
+      var lp = actx.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.value = 620;
+      noiseGain = actx.createGain();
+      noiseGain.gain.value = 0.0001;
+      noise.connect(lp); lp.connect(noiseGain); noiseGain.connect(actx.destination);
+      noise.start();
+    }catch(e){ actx = null; }
+    return actx;
+  }
+  function waveLevel(norm, speed){
+    if(!state.sound){ if(noiseGain) noiseGain.gain.value = 0.0001; return; }
+    var ac = audio();
+    if(!ac || !noiseGain) return;
+    try{
+      if(ac.state === "suspended") ac.resume();
+      var g = 0.02 + 0.09*norm + 0.02*(speed/MAX_SPEED);
+      noiseGain.gain.setTargetAtTime(g, ac.currentTime, 0.4);
+    }catch(e){}
+  }
+  function blip(f, dur){
+    if(!state.sound) return;
+    var ac = audio();
+    if(!ac) return;
+    try{
+      if(ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      var t0 = ac.currentTime;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.09, t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t0); o.stop(t0+dur+0.02);
+    }catch(e){}
+  }
+
+  /* ---------- المشهد ---------- */
+  var cv = $("mdScene");
+  var ctx = cv.getContext("2d");
+  var W = 900, H = 430, DPR = 1;
+  var stars = [];
+  for(var si=0; si<70; si++){
+    stars.push({ x: Math.random(), y: Math.random()*0.5, r: 0.5+Math.random()*1.2, ph: Math.random()*6.28 });
+  }
+
+  function fit(){
+    var rect = cv.getBoundingClientRect();
+    var cssW = Math.max(280, Math.round(rect.width || 900));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = cssW;
+    H = Math.round(cssW * 0.478);
+    cv.width = Math.round(W*DPR);
+    cv.height = Math.round(H*DPR);
+    cv.style.height = H + "px";
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(time){
+    var t = time/1000;
+    var info = compute(state.minutes);
+    var horizon = H*0.50;
+    // sky
+    var sky = ctx.createLinearGradient(0,0,0,horizon);
+    sky.addColorStop(0,"#050f1a"); sky.addColorStop(0.6,"#0b2136"); sky.addColorStop(1,"#1b4257");
+    ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizon);
+    // stars
+    for(var i=0;i<stars.length;i++){
+      var s = stars[i];
+      var a = 0.35 + 0.45*Math.sin(t*1.1 + s.ph);
+      ctx.fillStyle = "rgba(240,246,255,"+a.toFixed(2)+")";
+      ctx.beginPath(); ctx.arc(s.x*W, s.y*horizon, s.r, 0, Math.PI*2); ctx.fill();
+    }
+    // moon
+    var dayFrac = state.minutes/1440;
+    var mx = W*(0.10 + 0.80*dayFrac);
+    var my = horizon*(0.16 + 0.58*Math.sin(Math.PI*Math.min(1,Math.max(0,dayFrac))));
+    var glow = ctx.createRadialGradient(mx,my,2,mx,my,W*0.13);
+    glow.addColorStop(0,"rgba(244,236,210,0.55)"); glow.addColorStop(1,"rgba(244,236,210,0)");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(mx,my,W*0.13,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#f4ecd2"; ctx.beginPath(); ctx.arc(mx,my,H*0.045,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(210,200,175,0.5)";
+    ctx.beginPath(); ctx.arc(mx-H*0.012, my-H*0.010, H*0.011, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx+H*0.014, my+H*0.008, H*0.008, 0, Math.PI*2); ctx.fill();
+    // sea base (deep water colour under everything)
+    var seaH = H - horizon;
+    var seaGrad = ctx.createLinearGradient(0,horizon,0,H);
+    seaGrad.addColorStop(0,"#15455c"); seaGrad.addColorStop(1,"#08202e");
+    ctx.fillStyle = seaGrad; ctx.fillRect(0,horizon,W,seaH);
+    // sand / beach visible at low tide
+    var waterTop = H - seaH*0.92*info.norm - seaH*0.06;
+    var sandGrad = ctx.createLinearGradient(0,H-seaH*0.55,0,H);
+    sandGrad.addColorStop(0,"#d8c39b"); sandGrad.addColorStop(1,"#b99f76");
+    ctx.fillStyle = sandGrad;
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    ctx.lineTo(0, H - seaH*0.62*Math.max(0.05, 1-info.norm));
+    ctx.quadraticCurveTo(W*0.3, H - seaH*0.66*Math.max(0.05,1-info.norm), W*0.62, H - seaH*0.55*Math.max(0.05,1-info.norm));
+    ctx.lineTo(W, H - seaH*0.50*Math.max(0.05,1-info.norm));
+    ctx.lineTo(W,H);
+    ctx.closePath(); ctx.fill();
+    // wet sand shine
+    ctx.fillStyle = "rgba(120,170,190,0.18)";
+    ctx.beginPath();
+    ctx.moveTo(0,H - seaH*0.62*Math.max(0.05,1-info.norm));
+    ctx.quadraticCurveTo(W*0.3, H - seaH*0.66*Math.max(0.05,1-info.norm), W*0.62, H - seaH*0.55*Math.max(0.05,1-info.norm));
+    ctx.lineTo(W*0.62, H - seaH*0.50*Math.max(0.05,1-info.norm));
+    ctx.quadraticCurveTo(W*0.3, H - seaH*0.61*Math.max(0.05,1-info.norm), 0, H - seaH*0.57*Math.max(0.05,1-info.norm));
+    ctx.closePath(); ctx.fill();
+    // water body
+    var wg = ctx.createLinearGradient(0,waterTop,0,H);
+    wg.addColorStop(0,"rgba(28,92,116,0.92)");
+    wg.addColorStop(0.5,"rgba(15,58,78,0.95)");
+    wg.addColorStop(1,"rgba(8,30,42,0.97)");
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.moveTo(0, waterTop);
+    for(var x=0; x<=W; x+=W/24){
+      var yy = waterTop + Math.sin((x/W)*6.2 + t*1.2)*H*0.008 + Math.sin((x/W)*2.1 - t*0.7)*H*0.005;
+      ctx.lineTo(x, yy);
+    }
+    ctx.lineTo(W,H); ctx.lineTo(0,H);
+    ctx.closePath(); ctx.fill();
+    // foam line
+    ctx.strokeStyle = "rgba(226,244,250,"+(0.35+0.2*Math.sin(t*1.6)).toFixed(2)+")";
+    ctx.lineWidth = Math.max(1.5, W*0.0022);
+    ctx.beginPath();
+    for(var x2=0; x2<=W; x2+=W/30){
+      var y2 = waterTop + Math.sin((x2/W)*6.2 + t*1.2)*H*0.008 + Math.sin((x2/W)*2.1 - t*0.7)*H*0.005;
+      if(x2===0) ctx.moveTo(x2,y2); else ctx.lineTo(x2,y2);
+    }
+    ctx.stroke();
+    // moon reflection
+    var reflA = 0.10 + 0.30*info.norm;
+    for(var ry=0; ry<14; ry++){
+      var yy2 = waterTop + (H-waterTop)*(ry/14);
+      var wdt = H*0.02*(1 + ry*0.22);
+      var off = Math.sin(t*1.4 + ry*0.7)*H*0.006;
+      ctx.fillStyle = "rgba(244,236,210,"+(reflA*(1-ry/15)).toFixed(3)+")";
+      ctx.fillRect(mx - wdt/2 + off, yy2, wdt, H*0.012);
+    }
+    // rocks (left) and island with palm (right)
+    function rock(cx, baseY, rw, rh, col){
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(cx-rw/2, baseY);
+      ctx.quadraticCurveTo(cx-rw/2, baseY-rh, cx-rw*0.15, baseY-rh);
+      ctx.quadraticCurveTo(cx+rw*0.35, baseY-rh*0.95, cx+rw/2, baseY);
+      ctx.closePath(); ctx.fill();
+    }
+    rock(W*0.14, waterTop + seaH*0.30, W*0.13, seaH*0.34, "#3c4a52");
+    rock(W*0.20, waterTop + seaH*0.34, W*0.07, seaH*0.18, "#4a5a63");
+    rock(W*0.83, waterTop + seaH*0.26, W*0.11, seaH*0.22, "#3c4a52");
+    // island + palm
+    var islY = waterTop + seaH*0.30;
+    ctx.fillStyle = "#6f7a5c";
+    ctx.beginPath();
+    ctx.ellipse(W*0.62, islY, W*0.085, seaH*0.055, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.strokeStyle = "#2b3f36"; ctx.lineWidth = Math.max(2, W*0.004);
+    ctx.beginPath();
+    ctx.moveTo(W*0.62, islY);
+    ctx.quadraticCurveTo(W*0.615, islY - seaH*0.22, W*0.60, islY - seaH*0.30);
+    ctx.stroke();
+    for(var f2=0; f2<6; f2++){
+      var ang = -2.5 + f2*0.55 + 0.05*Math.sin(t*0.9 + f2);
+      ctx.save();
+      ctx.translate(W*0.60, islY - seaH*0.30);
+      ctx.rotate(ang);
+      ctx.fillStyle = f2%2 ? "#2f5f47" : "#3d7455";
+      ctx.beginPath();
+      ctx.ellipse(0, -seaH*0.09, W*0.012, seaH*0.10, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    // waterline label
+    ctx.fillStyle = "rgba(232,238,244,0.75)";
+    ctx.font = Math.round(H*0.032) + "px Tahoma, Arial";
+    ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+    ctx.fillText("منسوب المية " + info.level + " سم", W*0.02, Math.max(horizon+18, waterTop-6));
+  }
+
+  function loop(t){
+    try{ draw(t); }catch(e){}
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- الواجهة ---------- */
+  function renderAll(fromSlider){
+    var info = compute(state.minutes);
+    $("mdTime").textContent = hhmm(state.minutes);
+    $("mdLevel").textContent = String(info.level);
+    $("mdSpeed").textContent = info.speed.toFixed(1);
+    var st = $("mdState");
+    st.textContent = info.state;
+    st.className = "state " + (info.state === "مد" ? "high" : (info.state === "جزر" ? "low" : "mid"));
+    var nextTxt = info.state === "جزر"
+      ? "المد الجاي " + hhmm(info.nextHigh)
+      : "الجزر الجاي " + hhmm(info.nextLow);
+    $("mdNext").textContent = nextTxt;
+    $("mdSlider").value = String(Math.round(state.minutes));
+    renderTable();
+    waveLevel(info.norm, info.speed);
+  }
+
+  function renderTable(){
+    var body = $("mdTableBody");
+    body.innerHTML = "";
+    var rows = tableRows();
+    var cur = state.minutes;
+    var prev = null;
+    rows.forEach(function(r){
+      var tr = document.createElement("tr");
+      var diff = prev === null ? "—" : (r.level - prev > 0 ? "+" : "") + Math.round(r.level - prev) + " سم";
+      var isNow = false;
+      var nextRow = rows[rows.indexOf(r)+1];
+      var span = nextRow ? (nextRow.m - r.m) : (1440 - r.m);
+      if(cur >= r.m && cur < r.m + Math.max(1, Math.min(span, 180))) isNow = true;
+      if(isNow) tr.className = "now";
+      tr.innerHTML = "<td class='num'>"+hhmm(r.m)+"</td><td>"+r.type+"</td><td class='num'>"+Math.round(r.level)+" سم</td><td class='num'>"+diff+"</td>";
+      body.appendChild(tr);
+      prev = r.level;
+    });
+  }
+
+  $("mdSlider").addEventListener("input", function(){
+    state.minutes = Number(this.value);
+    state.playing = false;
+    $("mdPlay").textContent = "شغّل اليوم";
+    renderAll(true);
+  });
+  $("mdSlider").addEventListener("change", function(){
+    var info = compute(state.minutes);
+    addLog("حرّكت الساعة لـ " + hhmm(state.minutes) + " — " + info.state + "، المنسوب " + info.level + " سم");
+    blip(info.state === "مد" ? 620 : 420, 0.14);
+  });
+  $("mdSnd").addEventListener("click", function(){
+    state.sound = !state.sound;
+    this.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    this.textContent = state.sound ? "الصوت: شغّال" : "الصوت: مقفول";
+    if(state.sound){ var i2 = compute(state.minutes); waveLevel(i2.norm, i2.speed); blip(520,0.12); }
+    else waveLevel(0,0);
+    addLog(state.sound ? "شغّلت صوت الموج" : "قفلت صوت الموج");
+  });
+  var playTimer = null;
+  $("mdPlay").addEventListener("click", function(){
+    state.playing = !state.playing;
+    if(state.playing){
+      this.textContent = "وقّف";
+      addLog("شغّلت اليوم — الساعة بتلف لوحدها");
+      playTimer = setInterval(function(){
+        state.minutes = (state.minutes + 4) % 1440;
+        renderAll(false);
+      }, 120);
+    } else {
+      this.textContent = "شغّل اليوم";
+      if(playTimer){ clearInterval(playTimer); playTimer = null; }
+      addLog("وقفت اليوم عند " + hhmm(state.minutes));
+    }
+  });
+  $("mdHighBtn").addEventListener("click", function(){
+    var info = compute(state.minutes);
+    state.minutes = Math.round(info.nextHigh) % 1440;
+    renderAll(true);
+    addLog("نطيت على المد " + hhmm(info.nextHigh) + " — المنسوب " + (MEAN+AMP) + " سم");
+    blip(700, 0.16);
+  });
+  $("mdLowBtn").addEventListener("click", function(){
+    var info = compute(state.minutes);
+    state.minutes = Math.round(info.nextLow) % 1440;
+    renderAll(true);
+    addLog("نطيت على الجزر " + hhmm(info.nextLow) + " — المنسوب " + (MEAN-AMP) + " سم");
+    blip(360, 0.18);
+  });
+  window.addEventListener("resize", function(){ try{ fit(); }catch(e){} });
+  window.addEventListener("error", function(ev){ addLog("خطأ في الصفحة: " + (ev.message || "غير معروف")); });
+
+  fit();
+  renderAll(false);
+  addLog("فتحت الصفحة على " + hhmm(state.minutes));
+  requestAnimationFrame(loop);
+
+  window.__mad = {
+    state: state,
+    compute: compute,
+    table: tableRows,
+    setTime: function(m){ state.minutes = ((m%1440)+1440)%1440; renderAll(true); return compute(state.minutes); },
+    info: function(){ return compute(state.minutes); },
+    scene: function(){ return { w: W, h: H, stars: stars.length }; },
+    logCount: function(){ return state.log.length; }
+  };
+})();
+</script>
+</body>
+</html>
